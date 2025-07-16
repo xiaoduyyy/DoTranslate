@@ -47,24 +47,28 @@
 
                 <EditText
                     android:id="@+id/et_trans_find"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="15dp"
+                    android:layout_marginRight="15dp"
+                    android:background="@android:color/transparent"
                     android:hint="输入要翻译的句子/文本"
                     android:textColor="@color/black"
                     android:textColorHint="#80000000"
+                    android:textCursorDrawable="@drawable/cursor_color"
                     android:textSize="22sp"
-                    android:background="@android:color/transparent"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/iv_trans_find2"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <ImageView
                     android:id="@+id/iv_trans_find2"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="35dp"
+                    android:layout_height="45dp"
                     android:layout_marginRight="15dp"
-                    android:src="@drawable/ic_voice"
+                    android:src="@drawable/ic_find"
+                    android:scaleType="fitXY"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />

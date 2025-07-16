@@ -1,6 +1,6 @@
 package com.example.dotranslate.model
 
-class TransApiResponse(
+data class TransApiResponse(
     val from: String,
     val to: String,
     val trans_result: List<TransResultItem>?,

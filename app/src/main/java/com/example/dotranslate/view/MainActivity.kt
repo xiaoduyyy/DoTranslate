@@ -49,7 +49,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     fun initView() {
-        binding.vp2Main.adapter = MainViewPagerAdapter(this,  fragmentList)
+        binding.vp2Main.adapter = MainViewPagerAdapter(this, fragmentList)
     }
 
     fun initListener() {
@@ -65,7 +65,7 @@ class MainActivity : AppCompatActivity() {
             pageSelceted(2)
             pageTextSet(2)
         }
-        binding.vp2Main.registerOnPageChangeCallback(object: ViewPager2.OnPageChangeCallback() {
+        binding.vp2Main.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 pageTextSet(position)
@@ -96,7 +96,7 @@ class MainActivity : AppCompatActivity() {
                     textSize = 30f
                     setTextColor(ContextCompat.getColor(context, R.color.black))
                     typeface = ResourcesCompat.getFont(context, R.font.xrzt)
-                    applyScale(this,  1.15f)
+                    applyScale(this, 1.15f)
                 }
                 binding.tvCollect.apply {
                     textSize = 25f
@@ -120,7 +120,7 @@ class MainActivity : AppCompatActivity() {
                     textSize = 30f
                     setTextColor(ContextCompat.getColor(context, R.color.black))
                     typeface = ResourcesCompat.getFont(context, R.font.xrzt)
-                    applyScale(this,  1.15f)
+                    applyScale(this, 1.15f)
                 }
                 binding.tvTrans.apply {
                     textSize = 25f
@@ -144,7 +144,7 @@ class MainActivity : AppCompatActivity() {
                     textSize = 30f
                     setTextColor(ContextCompat.getColor(context, R.color.black))
                     typeface = ResourcesCompat.getFont(context, R.font.xrzt)
-                    applyScale(this,  1.15f)
+                    applyScale(this, 1.15f)
                 }
                 binding.tvTrans.apply {
                     textSize = 25f
@@ -164,7 +164,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
-
 
 
 }

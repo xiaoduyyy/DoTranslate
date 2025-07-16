@@ -1,6 +1,10 @@
 package com.example.dotranslate.custom
 
+import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,18 +15,34 @@ import com.example.dotranslate.R
 import com.example.dotranslate.databinding.FragmentFindBinding
 import com.example.dotranslate.network.RetrofitClient
 import com.example.dotranslate.utils.Md5Util.md5
+import com.example.dotranslate.view.FindDetailsActivity
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
 class FindBottomSheetFragment : BottomSheetDialogFragment() {
+    private val TAG = "FindBottomSheetFragment"
 
     private lateinit var binding: FragmentFindBinding
+    private var intent = Intent()
+
+    companion object {
+        fun newInstance(text: String): FindBottomSheetFragment {
+            val fragment = FindBottomSheetFragment()
+            val bundle = Bundle()
+            bundle.putString("text_key", text)
+            fragment.arguments = bundle
+            return fragment
+        }
+    }
+
+
     override fun onStart() {
         super.onStart()
         dialog?.let { dialog ->
-            val bottomSheet = dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            val bottomSheet =
+                dialog.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
             bottomSheet?.let {
                 val behavior = BottomSheetBehavior.from(it)
                 // 设置展开
@@ -46,23 +66,54 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        val text = arguments?.getString("text_key") ?: ""
+        binding.etTransFind.setText(text)
         initView()
         initListener()
     }
 
     private fun initView() {
-
+        intent = Intent(requireContext(), FindDetailsActivity::class.java)
     }
 
     private fun initListener() {
-        binding.ivTransFind2.setOnClickListener {
+        binding.cvFind.setOnClickListener {
             val textToTranslate = binding.etTransFind.text.toString()
-            val targetLang = "en" // 或根据需求选择语言
-            translateText(textToTranslate, targetLang)
+            val targetLang = "auto" // 或根据需求选择语言
+            if (textToTranslate.isEmpty()) {
+                Toast.makeText(requireContext(), "请输入要翻译的文本", Toast.LENGTH_SHORT).show()
+            } else {
+                translateText(textToTranslate, targetLang)
+            }
         }
+
+        binding.etTransFind.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val input = s.toString()
+                if (input.isNotEmpty()) {
+                    lifecycleScope.launch {
+                        try {
+                            val response = RetrofitClient.suggestApi.getSuggestions(input).string()
+                            val suggestions = parseSuggestion(response)
+                            Log.d("TAG", "onTextChanged: 数据变化啦啦啦")
+                        } catch (e: Exception) {
+                            Log.e("Suggest", "错误: ${e.message}")
+                        }
+                    }
+                }
+            }
+
+            override fun afterTextChanged(s: Editable?) {
+                // 文本变化后（通常可省略）
+            }
+        })
+
     }
 
+    //翻译申请与结果打印
     private fun translateText(query: String, toLang: String) {
         val appId = "20250714002406297"
         val appKey = "o3R9wRGNUAhphOAu_A5J"
@@ -81,13 +132,32 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
 
                 val result = response.trans_result?.firstOrNull()?.dst
                 if (!result.isNullOrEmpty()) {
-                    Toast.makeText(context, "翻译结果: $result", Toast.LENGTH_LONG).show()
+                    intent.putExtra("result", result)
+                    intent.putExtra("query", query)
+                    startActivity(intent)
+                    Log.d(TAG, "translateText: " + query + ":" + result)
                 } else {
-                    Toast.makeText(context, "翻译失败: ${response.error_msg}", Toast.LENGTH_LONG).show()
+                    Log.d(TAG, "翻译失败: ${response.error_msg}")
                 }
             } catch (e: Exception) {
-                Toast.makeText(context, "请求异常: ${e.message}", Toast.LENGTH_SHORT).show()
+                Log.d(TAG, "请求异常: ${e.message}")
             }
         }
     }
+
+    //联想词处理
+    fun parseSuggestion(response: String): List<String> {
+        val start = response.indexOf('[')
+        val end = response.lastIndexOf(']')
+        if (start == -1 || end == -1) return emptyList()
+
+        val json = response.substring(start, end + 1)
+        return try {
+            val array = org.json.JSONArray(json)
+            List(array.length()) { array.getString(it) }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
 }

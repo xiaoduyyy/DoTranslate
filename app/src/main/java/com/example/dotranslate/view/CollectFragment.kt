@@ -11,7 +11,7 @@ import com.example.dotranslate.R
 import com.example.dotranslate.databinding.FragmentCollectBinding
 import com.example.dotranslate.viewModel.CollectViewModel
 
-class CollectFragment : Fragment(){
+class CollectFragment : Fragment() {
     private lateinit var binding: FragmentCollectBinding
     private val viewModel: CollectViewModel by viewModels()
 

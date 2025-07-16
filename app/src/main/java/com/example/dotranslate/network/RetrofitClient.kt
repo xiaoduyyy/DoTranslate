@@ -10,6 +10,15 @@ object RetrofitClient {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())  // 自动解析JSON
-            .build()            .create(BaiduTranslateApi::class.java)
+            .build()
+            .create(BaiduTranslateApi::class.java)
     }
+
+    val suggestApi: SuggestApi by lazy {
+        Retrofit.Builder()
+            .baseUrl("https://suggestion.baidu.com/")
+            .build()
+            .create(SuggestApi::class.java)
+    }
+
 }

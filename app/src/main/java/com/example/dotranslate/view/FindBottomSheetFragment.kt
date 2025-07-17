@@ -1,4 +1,4 @@
-package com.example.dotranslate.custom
+package com.example.dotranslate.view
 
 import android.content.Intent
 import android.os.Bundle
@@ -11,11 +11,12 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.dotranslate.R
+import com.example.dotranslate.adapter.SuggestionAdapter
 import com.example.dotranslate.databinding.FragmentFindBinding
 import com.example.dotranslate.network.RetrofitClient
 import com.example.dotranslate.utils.Md5Util.md5
-import com.example.dotranslate.view.FindDetailsActivity
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.coroutines.launch
@@ -26,6 +27,7 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
 
     private lateinit var binding: FragmentFindBinding
     private var intent = Intent()
+    private lateinit var adapter: SuggestionAdapter
 
     companion object {
         fun newInstance(text: String): FindBottomSheetFragment {
@@ -74,6 +76,10 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
 
     private fun initView() {
         intent = Intent(requireContext(), FindDetailsActivity::class.java)
+        adapter = SuggestionAdapter(emptyList())
+        binding.rvFindSuggest.layoutManager = LinearLayoutManager(requireContext())
+        binding.rvFindSuggest.adapter = adapter
+
     }
 
     private fun initListener() {
@@ -88,29 +94,25 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
         }
         binding.etTransFind.requestFocus()
 
-//        binding.etTransFind.addTextChangedListener(object : TextWatcher {
-//            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-//            }
-//
-//            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-//                val input = s.toString()
-//                if (input.isNotEmpty()) {
-//                    lifecycleScope.launch {
-//                        try {
-//                            val response = RetrofitClient.suggestApi.getSuggestions(input).string()
-//                            val suggestions = parseSuggestion(response)
-//                            Log.d("TAG", "onTextChanged: 数据变化啦啦啦")
-//                        } catch (e: Exception) {
-//                            Log.e("Suggest", "错误: ${e.message}")
-//                        }
-//                    }
-//                }
-//            }
-//
-//            override fun afterTextChanged(s: Editable?) {
-//
-//            }
-//        })
+        binding.etTransFind.addTextChangedListener(object : TextWatcher {
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val keyword = s.toString()
+                if (keyword.isNotBlank()) {
+                    lifecycleScope.launch {
+                        try {
+                            val response = RetrofitClient.suggestApi.getSuggestions(keyword).string()
+                            val list = parseSuggestion(response)
+                            adapter.updateData(list)
+                        } catch (e: Exception) {
+                            Log.e(TAG, "联想词请求失败: ${e.message}")
+                        }
+                    }
+                }
+            }
+            override fun afterTextChanged(s: Editable?) {}
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+        })
+
 
     }
 

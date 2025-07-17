@@ -16,7 +16,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.dotranslate.R
 import com.example.dotranslate.adapter.TransHistoryRecyclerViewAdapter
-import com.example.dotranslate.custom.FindBottomSheetFragment
 import com.example.dotranslate.databinding.FragmentTransBinding
 import com.example.dotranslate.model.response.HistoryEntity
 import com.example.dotranslate.utils.AnimationUtils

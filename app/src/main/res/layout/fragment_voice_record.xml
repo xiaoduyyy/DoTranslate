@@ -5,6 +5,9 @@
 
     <data>
 
+        <variable
+            name="voiceViewModel"
+            type="com.example.dotranslate.viewModel.VoiceRecordViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

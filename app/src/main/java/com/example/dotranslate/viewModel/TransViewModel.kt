@@ -1,17 +1,11 @@
 package com.example.dotranslate.viewModel
 
 import android.content.Context
-import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.example.dotranslate.model.AppDatabase
-import com.example.dotranslate.model.HistoryEntity
+import com.example.dotranslate.model.response.HistoryEntity
 import com.example.dotranslate.model.TransModel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 
 class TransViewModel : ViewModel() {

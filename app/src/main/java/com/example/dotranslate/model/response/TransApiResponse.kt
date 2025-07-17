@@ -1,4 +1,4 @@
-package com.example.dotranslate.model
+package com.example.dotranslate.model.response
 
 data class TransApiResponse(
     val from: String,

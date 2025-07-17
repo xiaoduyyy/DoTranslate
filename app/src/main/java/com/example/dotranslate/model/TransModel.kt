@@ -2,6 +2,7 @@ package com.example.dotranslate.model
 
 import android.content.Context
 import androidx.lifecycle.LiveData
+import com.example.dotranslate.model.response.HistoryEntity
 
 class TransModel {
     fun getHistoryList(context: Context): LiveData<List<HistoryEntity>> {

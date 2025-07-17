@@ -14,7 +14,7 @@
         android:id="@+id/cl_proverb_bottom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/white"
+        android:background="@drawable/bottom_bg"
         android:padding="16dp">
 
         <View
@@ -52,6 +52,8 @@
                     android:layout_marginLeft="15dp"
                     android:layout_marginRight="15dp"
                     android:background="@android:color/transparent"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
                     android:hint="输入要翻译的句子/文本"
                     android:textColor="@color/black"
                     android:textColorHint="#80000000"
@@ -67,8 +69,8 @@
                     android:layout_width="35dp"
                     android:layout_height="45dp"
                     android:layout_marginRight="15dp"
-                    android:src="@drawable/ic_find"
                     android:scaleType="fitXY"
+                    android:src="@drawable/ic_find"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />

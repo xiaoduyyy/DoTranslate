@@ -5,7 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.dotranslate.databinding.ItemTransHistoryBinding
-import com.example.dotranslate.model.HistoryEntity
+import com.example.dotranslate.model.response.HistoryEntity
 
 class TransHistoryRecyclerViewAdapter(private var historyList: List<HistoryEntity>) :
     RecyclerView.Adapter<TransHistoryRecyclerViewAdapter.ViewHolder>() {

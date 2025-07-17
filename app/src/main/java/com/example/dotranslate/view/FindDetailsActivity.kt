@@ -1,11 +1,9 @@
 package com.example.dotranslate.view
 
 import android.os.Bundle
-import android.util.Log
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.databinding.DataBindingUtil
@@ -13,8 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.dotranslate.R
 import com.example.dotranslate.databinding.ActivityFindDetailBinding
 import com.example.dotranslate.model.AppDatabase
-import com.example.dotranslate.model.HistoryEntity
-import com.example.dotranslate.model.TransModel
+import com.example.dotranslate.model.response.HistoryEntity
 import com.example.dotranslate.viewModel.FindDetailsViewModel
 import kotlinx.coroutines.launch
 

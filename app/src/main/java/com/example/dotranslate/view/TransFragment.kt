@@ -1,17 +1,11 @@
 package com.example.dotranslate.view
 
-import android.app.AlertDialog
-import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.util.Log
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.DecelerateInterpolator
-import android.widget.PopupMenu
 import android.widget.PopupWindow
 import android.widget.TextView
 import android.widget.Toast
@@ -24,7 +18,7 @@ import com.example.dotranslate.R
 import com.example.dotranslate.adapter.TransHistoryRecyclerViewAdapter
 import com.example.dotranslate.custom.FindBottomSheetFragment
 import com.example.dotranslate.databinding.FragmentTransBinding
-import com.example.dotranslate.model.HistoryEntity
+import com.example.dotranslate.model.response.HistoryEntity
 import com.example.dotranslate.utils.AnimationUtils
 import com.example.dotranslate.viewModel.TransViewModel
 import kotlinx.coroutines.launch
@@ -73,6 +67,10 @@ class TransFragment : Fragment() {
         binding.cvFind.setOnClickListener {
             FindBottomSheetFragment().show(childFragmentManager, "FindBottomSheetFragment")
         }
+
+        binding.ivTransFind1.setOnClickListener {
+            VoiceRecordFragment().show(childFragmentManager, "FindBottomSheetFragment")
+        }
         adapter.setOnItemClickListener(object :
             TransHistoryRecyclerViewAdapter.OnItemClickListener {
             override fun onItemClick(item: HistoryEntity) {
@@ -82,8 +80,14 @@ class TransFragment : Fragment() {
 
             override fun onItemLongClick(item: HistoryEntity, anchorView: View) {
 
-                val popupView = LayoutInflater.from(requireContext()).inflate(R.layout.popup_menu_custom, null)
-                val popupWindow = PopupWindow(popupView, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true)
+                val popupView =
+                    LayoutInflater.from(requireContext()).inflate(R.layout.popup_menu_custom, null)
+                val popupWindow = PopupWindow(
+                    popupView,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    true
+                )
 
                 popupWindow.elevation = 10f
                 popupWindow.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
@@ -94,7 +98,12 @@ class TransFragment : Fragment() {
                 anchorView.getLocationOnScreen(location)
                 val anchorX = location[0]
                 val anchorY = location[1]
-                popupWindow.showAtLocation(anchorView, 0, anchorX + anchorView.width - 160, anchorY - 80)
+                popupWindow.showAtLocation(
+                    anchorView,
+                    0,
+                    anchorX + anchorView.width - 160,
+                    anchorY - 80
+                )
 
                 AnimationUtils.applyPopupEnterAnimation(popupWindow.contentView)
 

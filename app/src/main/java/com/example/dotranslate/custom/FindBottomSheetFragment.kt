@@ -77,7 +77,7 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
     }
 
     private fun initListener() {
-        binding.cvFind.setOnClickListener {
+        binding.ivTransFind2.setOnClickListener {
             val textToTranslate = binding.etTransFind.text.toString()
             val targetLang = "auto" // 或根据需求选择语言
             if (textToTranslate.isEmpty()) {
@@ -86,30 +86,31 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
                 translateText(textToTranslate, targetLang)
             }
         }
+        binding.etTransFind.requestFocus()
 
-        binding.etTransFind.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-            }
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val input = s.toString()
-                if (input.isNotEmpty()) {
-                    lifecycleScope.launch {
-                        try {
-                            val response = RetrofitClient.suggestApi.getSuggestions(input).string()
-                            val suggestions = parseSuggestion(response)
-                            Log.d("TAG", "onTextChanged: 数据变化啦啦啦")
-                        } catch (e: Exception) {
-                            Log.e("Suggest", "错误: ${e.message}")
-                        }
-                    }
-                }
-            }
-
-            override fun afterTextChanged(s: Editable?) {
-                // 文本变化后（通常可省略）
-            }
-        })
+//        binding.etTransFind.addTextChangedListener(object : TextWatcher {
+//            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+//            }
+//
+//            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+//                val input = s.toString()
+//                if (input.isNotEmpty()) {
+//                    lifecycleScope.launch {
+//                        try {
+//                            val response = RetrofitClient.suggestApi.getSuggestions(input).string()
+//                            val suggestions = parseSuggestion(response)
+//                            Log.d("TAG", "onTextChanged: 数据变化啦啦啦")
+//                        } catch (e: Exception) {
+//                            Log.e("Suggest", "错误: ${e.message}")
+//                        }
+//                    }
+//                }
+//            }
+//
+//            override fun afterTextChanged(s: Editable?) {
+//
+//            }
+//        })
 
     }
 

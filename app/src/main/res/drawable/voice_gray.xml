@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <!-- 喇叭主体，浅灰渐变填充，细边描边 -->
+    <path
+        android:pathData="M507.52 673.6h23.68c85.12 0 154.24-65.92 154.24-147.2V198.08c0-81.28-69.12-147.2-154.24-147.2h-23.68c-85.12 0-154.24 65.92-154.24 147.2v328.32c0 81.28 69.12 147.2 154.24 147.2z"
+        android:fillColor="#D0D0D0"
+        android:strokeColor="#999999"
+        android:strokeWidth="5"
+        android:fillAlpha="0.9"/>
+
+    <!-- 扩散声音部分，浅灰半透明填充，柔和描边 -->
+    <path
+        android:pathData="M845.76 487.68a40.32 40.32 0 0 0-47.04 32c-28.48 151.68-145.92 261.76-279.04 261.76-134.08 0-251.84-111.04-279.68-264-3.84-21.76-24.96-36.16-46.72-32.32-21.76 4.16-36.48 24.96-32.32 46.72 32 175.68 161.92 307.2 317.12 327.36v118.4c0 5.76 4.48 9.92 9.92 9.92h63.04c5.76 0 9.92-4.48 9.92-9.92v-118.4c154.24-19.84 284.48-150.4 317.12-324.48 3.84-21.76-10.56-42.88-32.32-47.04z"
+        android:fillColor="#C0C0C0"
+        android:strokeColor="#888888"
+        android:strokeWidth="3"
+        android:fillAlpha="0.75"/>
+
+</vector>

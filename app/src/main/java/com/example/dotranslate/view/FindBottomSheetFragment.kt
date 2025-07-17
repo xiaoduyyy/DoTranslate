@@ -20,6 +20,9 @@ import com.example.dotranslate.utils.Md5Util.md5
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import kotlinx.coroutines.launch
+import org.json.JSONObject
+import org.xmlpull.v1.XmlPullParser
+import org.xmlpull.v1.XmlPullParserFactory
 import kotlin.random.Random
 
 class FindBottomSheetFragment : BottomSheetDialogFragment() {
@@ -100,20 +103,31 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
                 if (keyword.isNotBlank()) {
                     lifecycleScope.launch {
                         try {
-                            val response = RetrofitClient.suggestApi.getSuggestions(keyword).string()
-                            val list = parseSuggestion(response)
-                            adapter.updateData(list)
+                            val response = RetrofitClient.youdaoApi.getSuggestions(keyword).string()
+                            val list = parseXmlSuggestions(response)
+                            getAllTranslate(list)
+                            Log.d(TAG, "联想词接口返回：$response")
                         } catch (e: Exception) {
                             Log.e(TAG, "联想词请求失败: ${e.message}")
                         }
                     }
                 }
             }
-            override fun afterTextChanged(s: Editable?) {}
+            override fun afterTextChanged(s: Editable?) {
+                if (s.isNullOrBlank()) {
+                    adapter.updateData(emptyList())
+                }
+            }
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
         })
 
-
+        adapter.setOnItemClickListener(object : SuggestionAdapter.OnItemClickListener {
+            override fun onItemClick(item: Pair<String, String>) {
+                intent.putExtra("result", item.first)
+                intent.putExtra("query", item.second)
+                startActivity(intent)
+            }
+        })
     }
 
     //翻译申请与结果打印
@@ -162,5 +176,58 @@ class FindBottomSheetFragment : BottomSheetDialogFragment() {
             emptyList()
         }
     }
+    fun parseXmlSuggestions(xml: String): List<String> {
+        val suggestions = mutableListOf<String>()
+        try {
+            val factory = XmlPullParserFactory.newInstance()
+            val parser = factory.newPullParser()
+            parser.setInput(xml.reader())
+
+            var eventType = parser.eventType
+            while (eventType != XmlPullParser.END_DOCUMENT) {
+                if (eventType == XmlPullParser.START_TAG && parser.name == "title") {
+                    parser.next()  // 移动到 CDATA 内容
+                    suggestions.add(parser.text.trim())
+                }
+                eventType = parser.next()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return suggestions
+    }
+
+    //获取所有的翻译
+    suspend fun getAllTranslate(list: List<String>) {
+        val query = list.joinToString(separator = "\n")
+        val appId = "20250714002406297"
+        val appKey = "o3R9wRGNUAhphOAu_A5J"
+        val salt = Random.nextInt(10000).toString()
+        val sign = md5(appId + query + salt + appKey)
+
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.translate(
+                    q = query,
+                    to = "auto",
+                    appid = appId,
+                    salt = salt,
+                    sign = sign
+                )
+
+                val result = response.trans_result?.firstOrNull()?.dst
+                if (!result.isNullOrEmpty()) {
+                    val translations = response.trans_result?.map { it.dst } ?: emptyList()
+                    adapter.updateData(translations.zip(list))
+                    Log.d(TAG, "translateText: " + query + ":" + result)
+                } else {
+                    Log.d(TAG, "翻译失败: ${response.error_msg}")
+                }
+            } catch (e: Exception) {
+                Log.d(TAG, "请求异常: ${e.message}")
+            }
+        }
+    }
+
 
 }

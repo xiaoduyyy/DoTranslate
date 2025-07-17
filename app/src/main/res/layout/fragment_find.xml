@@ -14,7 +14,7 @@
         android:id="@+id/cl_proverb_bottom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bottom_bg"
+        android:background="@drawable/bottom_bg_white"
         android:padding="16dp">
 
         <View

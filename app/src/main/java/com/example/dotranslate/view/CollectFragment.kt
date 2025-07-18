@@ -39,14 +39,10 @@ class CollectFragment : Fragment() {
         return binding.root
     }
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.loadCollects(requireContext())
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        viewModel.init(requireContext())
         initView()
         initListener()
     }
@@ -60,10 +56,13 @@ class CollectFragment : Fragment() {
             adapter.updateData(list)
         }
         intent = Intent(requireContext(), FindDetailsActivity::class.java)
-        viewModel.loadCollects(requireContext())
+        viewModel.init(requireContext())
     }
 
     private fun initListener() {
+        viewModel.collectList.observe(viewLifecycleOwner) { list ->
+            adapter.updateData(list)
+        }
         adapter.setOnItemClickListener(object : CollectAdapter.OnItemClickListener {
             override fun onItemClick(item: CollectItem, anchorView: View) {
                 when (anchorView.id) {
@@ -82,5 +81,10 @@ class CollectFragment : Fragment() {
                 }
             }
         })
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        viewModel.release()
     }
 }

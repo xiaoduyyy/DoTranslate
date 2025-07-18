@@ -3,12 +3,9 @@ package com.example.dotranslate.adapter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.example.dotranslate.R
-import com.example.dotranslate.adapter.SuggestionAdapter.OnItemClickListener
 import com.example.dotranslate.databinding.ItemCollectBinding
-import com.example.dotranslate.databinding.ItemFindSuggestBinding
 import com.example.dotranslate.model.response.CollectItem
 
 class CollectAdapter(private var items: List<CollectItem>) :
@@ -58,7 +55,20 @@ class CollectAdapter(private var items: List<CollectItem>) :
     override fun getItemCount() = items.size
 
     fun updateData(newList: List<CollectItem>) {
+        val diffResult = DiffUtil.calculateDiff(object : DiffUtil.Callback() {
+            override fun getOldListSize() = items.size
+            override fun getNewListSize() = newList.size
+
+            override fun areItemsTheSame(oldPos: Int, newPos: Int): Boolean {
+                return items[oldPos].query == newList[newPos].query
+            }
+
+            override fun areContentsTheSame(oldPos: Int, newPos: Int): Boolean {
+                return items[oldPos] == newList[newPos]
+            }
+        })
         items = newList
-        notifyDataSetChanged()
+        diffResult.dispatchUpdatesTo(this)
     }
+
 }

@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-
         <variable
             name="history"
             type="com.example.dotranslate.model.response.HistoryEntity" />

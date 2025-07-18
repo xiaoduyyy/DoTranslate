@@ -113,6 +113,7 @@ class MainActivity : AppCompatActivity() {
                 binding.ivWave1.visibility = View.VISIBLE
                 binding.ivWave2.visibility = View.INVISIBLE
                 binding.ivWave3.visibility = View.INVISIBLE
+                binding.main.setBackgroundResource(R.drawable.bg_sky_breeze)
             }
 
             1 -> {
@@ -137,6 +138,7 @@ class MainActivity : AppCompatActivity() {
                 binding.ivWave1.visibility = View.INVISIBLE
                 binding.ivWave2.visibility = View.VISIBLE
                 binding.ivWave3.visibility = View.INVISIBLE
+                binding.main.setBackgroundResource(R.color.white)
             }
 
             2 -> {
@@ -161,6 +163,7 @@ class MainActivity : AppCompatActivity() {
                 binding.ivWave1.visibility = View.INVISIBLE
                 binding.ivWave2.visibility = View.INVISIBLE
                 binding.ivWave3.visibility = View.VISIBLE
+                binding.main.setBackgroundResource(R.drawable.bg_sky_breeze)
             }
         }
     }

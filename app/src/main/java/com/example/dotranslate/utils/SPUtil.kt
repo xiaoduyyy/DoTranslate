@@ -18,6 +18,15 @@ object SPUtil {
         return getPref(context).getString(key, default) ?: default
     }
 
+    fun removeKey(context: Context, key: String) {
+        getPref(context).edit().remove(key).apply()
+    }
+
+    fun getAll(context: Context): Map<String, *> {
+        return getPref(context).all
+    }
+
+
     fun clear(context: Context) {
         getPref(context).edit().clear().apply()
     }

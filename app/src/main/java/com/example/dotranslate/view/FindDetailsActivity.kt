@@ -49,7 +49,7 @@ class FindDetailsActivity : AppCompatActivity() {
     private fun initView() {
         val query1 = intent.getStringExtra("query")
         val result1 = intent.getStringExtra("result")
-        collectKey = query1 + ':' + result1 ?: ""
+        collectKey = query1 + ':' + result1
         if (query1 != null && result1 != null) {
             viewModel.setSrcAndDst(query1, result1)
             lifecycleScope.launch {

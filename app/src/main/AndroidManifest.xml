@@ -27,6 +27,10 @@
             android:name=".view.FindDetailsActivity"
             android:exported="true"
             android:launchMode="singleTask"/>
+        <activity
+            android:name=".view.ArticleDetailActivity"
+            android:exported="true"
+            android:launchMode="singleTask"/>
     </application>
 
 </manifest>

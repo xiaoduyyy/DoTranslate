@@ -11,7 +11,6 @@ import com.example.dotranslate.model.response.CollectItem
 class CollectAdapter(private var items: List<CollectItem>) :
     RecyclerView.Adapter<CollectAdapter.CollectViewHolder>() {
 
-    private var lastPosition = -1
 
     inner class CollectViewHolder(val binding: ItemCollectBinding) :
         RecyclerView.ViewHolder(binding.root)
@@ -36,11 +35,6 @@ class CollectAdapter(private var items: List<CollectItem>) :
     override fun onBindViewHolder(holder: CollectViewHolder, position: Int) {
         val item = items[position]
         holder.binding.collect = item
-        if (position == items.size - 1) {
-            holder.binding.vCollectDivider.visibility = View.GONE
-        } else {
-            holder.binding.vCollectDivider.visibility = View.VISIBLE
-        }
         holder.binding.ivCollectCover.setOnClickListener {
             listener?.onItemClick(item, it)
         }

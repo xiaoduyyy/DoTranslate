@@ -9,7 +9,6 @@ import androidx.lifecycle.ViewModel
 import com.example.dotranslate.model.TransModel
 import com.example.dotranslate.model.response.CollectItem
 import com.example.dotranslate.model.response.HistoryEntity
-import com.example.dotranslate.utils.SPUtil
 
 class CollectViewModel : ViewModel() {
     private val _collectList = MutableLiveData<List<CollectItem>>(emptyList())

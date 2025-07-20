@@ -5,7 +5,7 @@
     <data>
         <variable
             name="collectViewModel"
-            type="com.example.dotranslate.viewModel.CollectViewModel" />
+            type="com.example.dotranslate.collect.viewmodel.CollectViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

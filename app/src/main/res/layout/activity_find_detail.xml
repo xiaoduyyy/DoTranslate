@@ -6,7 +6,7 @@
 
         <variable
             name="findViewModel"
-            type="com.example.dotranslate.viewModel.FindDetailsViewModel" />
+            type="com.example.dotranslate.translate.viewmodel.FindDetailsViewModel" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

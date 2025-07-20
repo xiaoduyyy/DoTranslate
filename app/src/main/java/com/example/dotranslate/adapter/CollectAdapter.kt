@@ -6,7 +6,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.example.dotranslate.databinding.ItemCollectBinding
-import com.example.dotranslate.model.response.CollectItem
+import com.example.dotranslate.collect.model.CollectItem
 
 class CollectAdapter(private var items: List<CollectItem>) :
     RecyclerView.Adapter<CollectAdapter.CollectViewHolder>() {

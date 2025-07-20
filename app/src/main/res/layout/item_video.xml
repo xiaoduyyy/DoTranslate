@@ -6,7 +6,7 @@
 
         <variable
             name="video"
-            type="com.example.dotranslate.model.response.VideoItem" />
+            type="com.example.dotranslate.study.model.VideoItem" />
     </data>
 
     <LinearLayout

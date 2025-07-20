@@ -6,7 +6,7 @@
 
         <variable
             name="studyViewModel"
-            type="com.example.dotranslate.viewModel.StudyViewModel" />
+            type="com.example.dotranslate.study.viewmodel.StudyViewModel" />
     </data>
 
     <androidx.core.widget.NestedScrollView

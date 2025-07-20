@@ -7,11 +7,11 @@
 
         <variable
             name="mainViewModel"
-            type="com.example.dotranslate.viewModel.MainViewModel" />
+            type="com.example.dotranslate.MainViewModel" />
 
         <variable
             name="mainActivity"
-            type="com.example.dotranslate.view.MainActivity" />
+            type="com.example.dotranslate.MainActivity" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -19,7 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/bg_sky_breeze"
-        tools:context=".view.MainActivity">
+        tools:context=".MainActivity">
 
         <ImageView
             android:id="@+id/iv_wave1"

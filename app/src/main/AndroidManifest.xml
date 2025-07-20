@@ -15,7 +15,7 @@
         android:theme="@style/Theme.DoTranslate"
         tools:targetApi="31">
         <activity
-            android:name=".view.MainActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -24,15 +24,15 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".view.FindDetailsActivity"
+            android:name=".translate.ui.FindDetailsActivity"
             android:exported="true"
             android:launchMode="singleTask"/>
         <activity
-            android:name=".view.ArticleDetailActivity"
+            android:name=".study.ui.ArticleDetailActivity"
             android:exported="true"
             android:launchMode="singleTask"/>
         <activity
-            android:name=".view.VideoShowActivity"
+            android:name=".study.ui.VideoShowActivity"
             android:exported="true"
             android:launchMode="singleTask"/>
     </application>

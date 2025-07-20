@@ -5,7 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.dotranslate.databinding.ItemArticleBinding
-import com.example.dotranslate.model.response.ArticleItem
+import com.example.dotranslate.study.model.ArticleItem
 
 class ArticleAdapter(private var items: List<ArticleItem>) :
     RecyclerView.Adapter<ArticleAdapter.ArticleViewHolder>() {

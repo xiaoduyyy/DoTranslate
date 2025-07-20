@@ -5,7 +5,7 @@
     <data>
         <variable
             name="history"
-            type="com.example.dotranslate.model.response.HistoryEntity" />
+            type="com.example.dotranslate.translate.model.HistoryEntity" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

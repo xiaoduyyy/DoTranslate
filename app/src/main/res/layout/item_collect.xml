@@ -6,7 +6,7 @@
 
         <variable
             name="collect"
-            type="com.example.dotranslate.model.response.CollectItem" />
+            type="com.example.dotranslate.collect.model.CollectItem" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout

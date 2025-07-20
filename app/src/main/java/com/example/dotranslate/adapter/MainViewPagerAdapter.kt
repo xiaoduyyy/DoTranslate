@@ -2,7 +2,7 @@ package com.example.dotranslate.adapter
 
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import com.example.dotranslate.view.MainActivity
+import com.example.dotranslate.MainActivity
 
 class MainViewPagerAdapter(mainActivity: MainActivity, val fragments: MutableList<Fragment>) : FragmentStateAdapter(mainActivity) {
 

@@ -1,6 +1,6 @@
 package com.example.dotranslate.network
 
-import com.example.dotranslate.model.response.TransApiResponse
+import com.example.dotranslate.translate.model.TransApiResponse
 import retrofit2.http.Field
 import retrofit2.http.POST
 import retrofit2.http.FormUrlEncoded as FormUrlEncoded1

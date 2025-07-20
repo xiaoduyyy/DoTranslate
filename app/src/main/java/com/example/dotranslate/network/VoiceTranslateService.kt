@@ -1,7 +1,7 @@
 package com.example.dotranslate.network
 
-import com.example.dotranslate.model.response.VoiceRequest
-import com.example.dotranslate.model.response.VoiceResponse
+import com.example.dotranslate.translate.model.VoiceRequest
+import com.example.dotranslate.translate.model.VoiceResponse
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.Header

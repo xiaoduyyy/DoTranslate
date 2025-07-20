@@ -1,12 +1,10 @@
 package com.example.dotranslate.adapter
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.dotranslate.databinding.ItemVideoBinding
-import com.example.dotranslate.model.response.CollectItem
-import com.example.dotranslate.model.response.VideoItem
+import com.example.dotranslate.study.model.VideoItem
 
 class VideoAdapter(
     private var videoList: List<VideoItem>,

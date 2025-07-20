@@ -33,7 +33,7 @@ class ArticleAdapter(private var items: List<ArticleItem>) :
     override fun onBindViewHolder(holder: ArticleViewHolder, position: Int) {
         val item = items[position]
         holder.binding.article = item
-        holder.binding. root.setOnClickListener {
+        holder.binding.root.setOnClickListener {
             listener?.onItemClick(item, it)
         }
         holder.binding.ivArticleCover.setImageResource(item.coverResId)

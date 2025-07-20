@@ -15,6 +15,7 @@ import com.example.dotranslate.adapter.ArticleAdapter
 import com.example.dotranslate.adapter.VideoAdapter
 import com.example.dotranslate.databinding.FragmentStudyBinding
 import com.example.dotranslate.model.response.ArticleItem
+import com.example.dotranslate.model.response.VideoItem
 import com.example.dotranslate.viewModel.StudyViewModel
 
 class StudyFragment : Fragment() {
@@ -24,7 +25,8 @@ class StudyFragment : Fragment() {
     private val viewModel: StudyViewModel by viewModels()
     private lateinit var adapter1: VideoAdapter
     private lateinit var adapter2: ArticleAdapter
-    private lateinit var intent: Intent
+    private lateinit var intent1: Intent
+    private lateinit var intent2: Intent
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -40,7 +42,8 @@ class StudyFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        intent = Intent(requireContext(), ArticleDetailActivity::class.java)
+        intent1 = Intent(requireContext(), ArticleDetailActivity::class.java)
+        intent2 = Intent(requireContext(), VideoShowActivity::class.java)
         viewModel.updateVideoList()
         viewModel.updateArticleList()
         initView()
@@ -64,15 +67,30 @@ class StudyFragment : Fragment() {
     }
 
     private fun initListener() {
+        adapter1.setOnItemClickListener(object : VideoAdapter.OnItemClickListener {
+            override fun onItemClick(item: VideoItem) {
+                intent2.apply {
+                    putExtra("videoTitle", item.title)
+                    putExtra("coverResId", item.coverResId)
+                    putExtra("videoResId", item.videoResId)
+                    putExtra("duration", item.duration)
+                    putExtra("likes", item.likes)
+                    putExtra("uploader", item.uploader)
+                    putExtra("views", item.views)
+                    putExtra("uploadTime", item.uploadTime)
+                    putExtra("tag", item.tag) // 可为空
+                }
+                startActivity(intent2)
+            }
+        })
         adapter2.setOnItemClickListener(object : ArticleAdapter.OnItemClickListener {
             override fun onItemClick(item: ArticleItem, view: View) {
-                val bundle = Bundle()
-                intent.putExtra("id", item.id)
-                intent.putExtra("title", item.title)
-                intent.putExtra("coverResId", item.coverResId)
-                intent.putExtra("contentEn", item.contentEn)
-                intent.putExtra("contentZh", item.contentZh)
-                startActivity(intent)
+                intent1.putExtra("id", item.id)
+                intent1.putExtra("title", item.title)
+                intent1.putExtra("coverResId", item.coverResId)
+                intent1.putExtra("contentEn", item.contentEn)
+                intent1.putExtra("contentZh", item.contentZh)
+                startActivity(intent1)
             }
         })
     }

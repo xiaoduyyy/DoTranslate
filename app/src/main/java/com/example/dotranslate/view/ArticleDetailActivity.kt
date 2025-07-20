@@ -14,13 +14,12 @@ import androidx.databinding.DataBindingUtil
 import com.example.dotranslate.R
 import com.example.dotranslate.databinding.ActivityArticleDetailBinding
 import com.example.dotranslate.model.AppDatabase
-import com.example.dotranslate.viewModel.ArticleDetailViewModel
+import com.example.dotranslate.model.response.ArticleItem
 import com.google.android.material.appbar.AppBarLayout
 
 class ArticleDetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityArticleDetailBinding
-    private val viewModel: ArticleDetailViewModel by viewModels()
     private var title: String? = null
     private var background: Int? = null
     private var contentEn: String? = null
@@ -35,7 +34,6 @@ class ArticleDetailActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        binding.article = viewModel
         binding.lifecycleOwner = this
 
         initView()
@@ -47,13 +45,8 @@ class ArticleDetailActivity : AppCompatActivity() {
         background = intent.getIntExtra("coverResId", 0)
         contentEn = intent.getStringExtra("contentEn")
         contentZh = intent.getStringExtra("contentZh")
-        binding.apply {
-            ivArticleDetailBac.setImageResource(background!!)
-            ctlArticleTitle.title = title
-            tvArticleDetailTitle.text = title
-            tvArticleDetailContentEn.text = contentEn
-            tvArticleDetailContentZh.text = contentZh
-        }
+        binding.article = ArticleItem(0, title!!, background!!, contentEn!!, contentZh!!)
+        binding.ivArticleDetailBac.setImageResource(background!!)
     }
 
     fun initListener() {
@@ -79,6 +72,9 @@ class ArticleDetailActivity : AppCompatActivity() {
                 }
             }
         })
+        binding.ivArticleDetailBack.setOnClickListener {
+            finish()
+        }
     }
 
 }

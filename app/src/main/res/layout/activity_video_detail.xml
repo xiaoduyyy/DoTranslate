@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+        <variable
+            name="video"
+            type="com.example.dotranslate.model.response.VideoItem" />
+    </data>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/video_main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:background="#FFFFFF">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- 视频播放器 -->
+            <com.google.android.exoplayer2.ui.PlayerView
+                android:id="@+id/pv_video_show"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:background="@android:color/black"
+                app:controller_layout_id="@layout/custom_player_view"
+                app:use_controller="true"
+                app:resize_mode="fit" />
+
+            <!-- 视频标题 -->
+            <TextView
+                android:id="@+id/tv_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@{video.title}"
+                android:textSize="18sp"
+                android:textColor="#222222"
+                android:textStyle="bold"
+                android:padding="12dp" />
+
+            <!-- 作者、时间、播放量、点赞 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="12dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text='@{video.uploader + " · " + video.uploadTime}'
+                    android:textColor="#666666"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text='@{video.views}'
+                    android:textColor="#666666"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="12dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text='@{video.likes}'
+                    android:textColor="#FF4081"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</layout>

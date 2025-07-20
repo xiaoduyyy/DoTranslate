@@ -11,8 +11,8 @@ class StudyModel {
             VideoItem(
                 id = "1",
                 title = "视频标题1",
-                coverUrl = "https://example.com/cover1.jpg",
-                videoUrl = "https://example.com/video1.mp4",
+                coverResId = R.drawable.video_pic1,
+                videoResId = R.raw.video1,
                 duration = "03:22",
                 likes = "6万点赞",
                 uploader = "UP主1",
@@ -23,8 +23,8 @@ class StudyModel {
             VideoItem(
                 id = "2",
                 title = "视频标题2",
-                coverUrl = "https://example.com/cover2.jpg",
-                videoUrl = "https://example.com/video2.mp4",
+                coverResId = R.drawable.video_pic2,
+                videoResId = R.raw.video2,
                 duration = "05:18",
                 likes = "8万点赞",
                 uploader = "UP主2",
@@ -35,8 +35,8 @@ class StudyModel {
             VideoItem(
                 id = "3",
                 title = "视频标题3",
-                coverUrl = "https://example.com/cover3.jpg",
-                videoUrl = "https://example.com/video3.mp4",
+                coverResId = R.drawable.video_pic3,
+                videoResId = R.raw.video3,
                 duration = "07:05",
                 likes = "12万点赞",
                 uploader = "UP主3",

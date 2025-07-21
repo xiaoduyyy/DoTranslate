@@ -55,7 +55,7 @@ dependencies {
     implementation("commons-codec:commons-codec:1.15")
     implementation("com.google.android.exoplayer:exoplayer:2.18.1")
     implementation("com.google.android.exoplayer:exoplayer-ui:2.18.1")
-
+    implementation("com.google.android.material:material:1.9.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

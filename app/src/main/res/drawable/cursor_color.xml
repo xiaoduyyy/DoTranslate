@@ -1,5 +1,5 @@
 <!-- res/drawable/cursor_color.xml -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <size android:width="2dp" />
-    <solid android:color="@color/blue" /> <!-- 你想要的光标颜色 -->
+    <solid android:color="@color/blue" /> <!-- 光标颜色 -->
 </shape>

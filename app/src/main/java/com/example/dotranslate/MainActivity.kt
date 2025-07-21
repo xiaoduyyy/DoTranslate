@@ -2,6 +2,7 @@ package com.example.dotranslate
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.enableEdgeToEdge
@@ -17,6 +18,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.example.dotranslate.adapter.MainViewPagerAdapter
 import com.example.dotranslate.collect.ui.CollectFragment
 import com.example.dotranslate.databinding.ActivityMainBinding
+import com.example.dotranslate.personal.ui.PersonActivity
 import com.example.dotranslate.study.ui.StudyFragment
 import com.example.dotranslate.translate.ui.TransFragment
 
@@ -68,7 +70,10 @@ class MainActivity : AppCompatActivity() {
                 pageTextSet(position)
             }
         })
-
+        binding.ivMainPerson.setOnClickListener {
+            val intent = Intent(this, PersonActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     //设置页面

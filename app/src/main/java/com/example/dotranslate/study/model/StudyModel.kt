@@ -8,7 +8,7 @@ class StudyModel {
         return listOf(
             VideoItem(
                 id = "1",
-                title = "视频标题1",
+                title = "英语语法精讲合集",
                 coverResId = R.drawable.video_pic1,
                 videoResId = R.raw.video1,
                 duration = "03:22",
@@ -20,7 +20,7 @@ class StudyModel {
             ),
             VideoItem(
                 id = "2",
-                title = "视频标题2",
+                title = "【英语语法自学】英语语法从入门到精通",
                 coverResId = R.drawable.video_pic2,
                 videoResId = R.raw.video2,
                 duration = "05:18",
@@ -32,7 +32,7 @@ class StudyModel {
             ),
             VideoItem(
                 id = "3",
-                title = "视频标题3",
+                title = "48个音标快速记忆法",
                 coverResId = R.drawable.video_pic3,
                 videoResId = R.raw.video3,
                 duration = "07:05",

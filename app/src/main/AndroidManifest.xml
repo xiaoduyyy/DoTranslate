@@ -35,6 +35,10 @@
             android:name=".study.ui.VideoShowActivity"
             android:exported="true"
             android:launchMode="singleTask"/>
+        <activity
+            android:name=".personal.ui.PersonActivity"
+            android:exported="true"
+            android:launchMode="singleTask"/>
     </application>
 
 </manifest>

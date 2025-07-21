@@ -37,6 +37,8 @@ android {
     buildFeatures {
         dataBinding = true
     }
+
+
 }
 
 dependencies {
@@ -56,6 +58,7 @@ dependencies {
     implementation("com.google.android.exoplayer:exoplayer:2.18.1")
     implementation("com.google.android.exoplayer:exoplayer-ui:2.18.1")
     implementation("com.google.android.material:material:1.9.0")
+    implementation("com.github.yannecer:NCalendar:6.0.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

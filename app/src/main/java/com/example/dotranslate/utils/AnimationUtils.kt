@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.view.View
+import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.widget.ImageView
 import android.widget.TextView
@@ -120,5 +121,26 @@ object AnimationUtils {
                 }
                 .start()
         }
+    }
+
+    //垂直翻转
+    fun flipMaterialCard(front: View, back: View, card: ViewGroup) {
+        val scale = card.context.resources.displayMetrics.density
+        card.cameraDistance = 8000 * scale
+
+        val flipOut = ObjectAnimator.ofFloat(card, "rotationY", 0f, 90f)
+        val flipIn = ObjectAnimator.ofFloat(card, "rotationY", -90f, 0f)
+        flipOut.duration = 300
+        flipIn.duration = 300
+
+        flipOut.addListener(object : AnimatorListenerAdapter() {
+            override fun onAnimationEnd(animation: Animator) {
+                front.visibility = View.GONE
+                back.visibility = View.VISIBLE
+                flipIn.start()
+            }
+        })
+
+        flipOut.start()
     }
 }

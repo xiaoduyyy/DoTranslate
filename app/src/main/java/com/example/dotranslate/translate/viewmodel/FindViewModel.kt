@@ -14,6 +14,12 @@ class FindViewModel : ViewModel() {
     private val appId = "20250714002406297"
     private val appKey = "o3R9wRGNUAhphOAu_A5J"
 
+    var targetLang: String = "auto"
+        set(value) {
+            field = value
+        }
+
+
     private val _suggestions = MutableLiveData<List<Pair<String, String>>>()
     val suggestions: LiveData<List<Pair<String, String>>> = _suggestions
 
@@ -22,7 +28,6 @@ class FindViewModel : ViewModel() {
 
     private val _errorMsg = MutableLiveData<String?>()
     val errorMsg: LiveData<String?> = _errorMsg
-
     // 请求联想词并翻译
     fun requestSuggestions(keyword: String) {
         if (keyword.isBlank()) {
@@ -73,7 +78,7 @@ class FindViewModel : ViewModel() {
         try {
             val response = RetrofitClient.api.translate(
                 q = query,
-                to = "auto",
+                to = targetLang,
                 appid = appId,
                 salt = salt,
                 sign = sign

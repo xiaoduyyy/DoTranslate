@@ -55,6 +55,7 @@ class FindDetailsActivity : AppCompatActivity() {
     private fun initView() {
         val query1 = intent.getStringExtra("query")
         val result1 = intent.getStringExtra("result")
+        val language = intent.getStringExtra("language") ?: "自动"
         collectKey = query1 + ':' + result1
         if (query1 != null && result1 != null) {
             viewModel.setSrcAndDst(query1, result1)
@@ -81,7 +82,7 @@ class FindDetailsActivity : AppCompatActivity() {
             query = queryList.joinToString("，")
             binding.tvTransHistory.text = query
         }
-
+        binding.tvTransDetailsLau.text = language
 
     }
 

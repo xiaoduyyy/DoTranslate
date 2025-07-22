@@ -42,16 +42,11 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="中文"
+                        android:text="自动"
                         android:textColor="@color/black"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
-                    <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_down" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -65,18 +60,14 @@
                     app:layout_constraintTop_toTopOf="parent">
 
                     <TextView
+                        android:id="@+id/tv_trans_details_lau"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="英文"
+                        android:layout_height="match_parent"
+                        android:text="自动"
                         android:textColor="@color/black"
                         android:textSize="17sp"
                         android:textStyle="bold" />
 
-                    <ImageView
-                        android:layout_width="15dp"
-                        android:layout_height="15dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_down" />
                 </LinearLayout>
 
                 <ImageView
@@ -204,7 +195,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="16dp"
                 android:layout_marginTop="10dp"
-                android:text="相关搜索"
+                android:text="相关搜索(自动)"
                 android:textColor="@color/black"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -243,6 +234,7 @@
                 android:layout_marginLeft="16dp"
                 android:layout_marginTop="15dp"
                 android:layout_marginRight="16dp"
+                android:layout_marginBottom="20dp"
                 android:ellipsize="end"
                 android:maxLines="2"
                 android:text=""
@@ -251,6 +243,14 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/tv_trans_view1" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="20dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tv_trans_history" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 

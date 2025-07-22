@@ -37,6 +37,9 @@ class CollectFragment : Fragment() {
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -52,6 +55,11 @@ class CollectFragment : Fragment() {
 
         viewModel.collectList.observe(requireActivity()) { list ->
             adapter.updateData(list)
+            if (list.isNotEmpty()) {
+                binding.tvCollectNone.visibility = View.GONE
+            } else {
+                binding.tvCollectNone.visibility = View.VISIBLE
+            }
         }
         intent = Intent(requireContext(), FindDetailsActivity::class.java)
         viewModel.init(requireContext())

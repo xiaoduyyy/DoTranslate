@@ -32,7 +32,7 @@
                     android:id="@+id/ll_person"
                     android:layout_width="match_parent"
                     android:layout_height="150dp"
-                    android:layout_marginTop="180dp"
+                    android:layout_marginTop="170dp"
                     android:orientation="horizontal"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -57,9 +57,10 @@
                             app:layout_constraintStart_toStartOf="parent" />
 
                         <TextView
+                            android:id="@+id/tv_person_textView2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="5dp"
                             android:fontFamily="@font/stzi"
                             android:text="我的收藏"
                             android:textColor="@color/black"
@@ -77,6 +78,18 @@
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_person_collect_num"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="0个"
+                            android:textColor="#75000000"
+                            android:textSize="18sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/tv_person_textView2" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <androidx.constraintlayout.widget.ConstraintLayout
@@ -98,9 +111,10 @@
                             app:layout_constraintStart_toStartOf="parent" />
 
                         <TextView
+                            android:id="@+id/tv_person_textView3"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="5dp"
                             android:fontFamily="@font/stzi"
                             android:text="学习时长"
                             android:textColor="@color/black"
@@ -118,6 +132,18 @@
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@+id/tv_person_study_num"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp"
+                            android:text="1分"
+                            android:textColor="#75000000"
+                            android:textSize="18sp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/tv_person_textView3" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </LinearLayout>
 
@@ -145,7 +171,7 @@
                     android:layout_height="100dp"
                     android:adjustViewBounds="true"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/ic_hunbur" />
+                    android:src="@drawable/ic_default" />
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
@@ -153,7 +179,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="15dp"
-                android:layout_marginTop="360dp"
+                android:layout_marginTop="350dp"
                 android:layout_marginRight="15dp"
                 android:background="@drawable/bg_ripple_dark_white"
                 android:gravity="center_vertical"
@@ -211,14 +237,22 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:drawableRight="@drawable/ic_boy"
                 android:fontFamily="@font/xrzt"
-                android:text="吃汉堡吃不饱 "
                 android:textColor="@color/black"
                 android:textSize="22sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/mcv_person" />
+
+            <ImageView
+                android:id="@+id/iv_person_sex"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginLeft="5dp"
+                android:src="@drawable/ic_unknown"
+                app:layout_constraintBottom_toBottomOf="@+id/tv_person_name"
+                app:layout_constraintStart_toEndOf="@+id/tv_person_name"
+                app:layout_constraintTop_toTopOf="@+id/tv_person_name" />
 
             <TextView
                 android:id="@+id/tv_person_introduce"
@@ -226,7 +260,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
                 android:gravity="center"
-                android:text="俺要吃汉堡~"
                 android:textColor="#90000000"
                 android:textSize="17sp"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -237,7 +270,7 @@
                 android:id="@+id/v_person_1"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="60dp"
+                android:layout_marginTop="40dp"
                 android:background="#20000000"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"

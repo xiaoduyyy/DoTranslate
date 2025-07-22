@@ -9,6 +9,7 @@ import androidx.databinding.DataBindingUtil
 import com.example.dotranslate.R
 import com.example.dotranslate.databinding.ActivityArticleDetailBinding
 import com.example.dotranslate.study.model.ArticleItem
+import com.example.dotranslate.utils.StudyTimeManager
 import com.google.android.material.appbar.AppBarLayout
 
 class ArticleDetailActivity : AppCompatActivity() {
@@ -70,5 +71,13 @@ class ArticleDetailActivity : AppCompatActivity() {
             finish()
         }
     }
+    override fun onResume() {
+        super.onResume()
+        StudyTimeManager.startStudy(this)
+    }
 
+    override fun onStop() {
+        super.onStop()
+        StudyTimeManager.stopStudy(this)
+    }
 }

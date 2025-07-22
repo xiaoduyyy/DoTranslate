@@ -16,7 +16,6 @@ class CollectViewModel : ViewModel() {
 
     fun init(context: Context) {
         sharedPref = context.getSharedPreferences("my_pref", Context.MODE_PRIVATE)
-
         updateList()
 
         listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->

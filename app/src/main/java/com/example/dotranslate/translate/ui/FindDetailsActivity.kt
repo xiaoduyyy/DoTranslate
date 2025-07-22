@@ -17,6 +17,7 @@ import com.example.dotranslate.translate.model.HistoryEntity
 import com.example.dotranslate.utils.AnimationUtils.toggleCollectAnimation
 import com.example.dotranslate.utils.SPUtil
 import com.example.dotranslate.translate.viewmodel.FindDetailsViewModel
+import com.example.dotranslate.utils.StudyTimeManager
 import kotlinx.coroutines.launch
 
 class FindDetailsActivity : AppCompatActivity() {
@@ -98,5 +99,15 @@ class FindDetailsActivity : AppCompatActivity() {
             binding.tvDetailCollect.visibility = View.GONE
             binding.tvDetailCollect.alpha = if (animate) 0f else 0f
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        StudyTimeManager.startStudy(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        StudyTimeManager.stopStudy(this)
     }
 }

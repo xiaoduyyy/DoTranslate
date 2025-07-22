@@ -11,6 +11,7 @@ import androidx.databinding.DataBindingUtil
 import com.example.dotranslate.R
 import com.example.dotranslate.databinding.ActivityVideoDetailBinding
 import com.example.dotranslate.study.model.VideoItem
+import com.example.dotranslate.utils.StudyTimeManager
 import com.google.android.exoplayer2.ExoPlayer
 import com.google.android.exoplayer2.MediaItem
 
@@ -76,6 +77,16 @@ class VideoShowActivity : AppCompatActivity() {
         super.onDestroy()
         player?.release()
         player = null
+    }
+
+    override fun onResume() {
+        super.onResume()
+        StudyTimeManager.startStudy(this)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        StudyTimeManager.stopStudy(this)
     }
 
 }

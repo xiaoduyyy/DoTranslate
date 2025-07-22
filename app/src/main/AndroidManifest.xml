@@ -43,6 +43,10 @@
             android:name=".personal.ui.ClockInActivity"
             android:exported="true"
             android:launchMode="singleTask"/>
+        <activity
+            android:name=".personal.ui.SettingActivity"
+            android:exported="true"
+            android:launchMode="singleTask"/>
     </application>
 
 </manifest>

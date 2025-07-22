@@ -26,4 +26,8 @@ interface HistoryDao {
 
     @Query("SELECT * FROM history ORDER BY timestamp DESC")
     suspend fun getAllHistoryList(): List<HistoryEntity>
+
+    @Query("SELECT `query` FROM history ORDER BY timestamp DESC")
+    suspend fun getAllQueries(): List<String>
+
 }

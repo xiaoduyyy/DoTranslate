@@ -10,13 +10,17 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.dotranslate.R
+import com.example.dotranslate.adapter.FindSuggestionAdapter
+import com.example.dotranslate.adapter.SuggestionAdapter
 import com.example.dotranslate.databinding.ActivityFindDetailBinding
 import com.example.dotranslate.translate.model.AppDatabase
 import com.example.dotranslate.translate.model.HistoryEntity
 import com.example.dotranslate.utils.AnimationUtils.toggleCollectAnimation
 import com.example.dotranslate.utils.SPUtil
 import com.example.dotranslate.translate.viewmodel.FindDetailsViewModel
+import com.example.dotranslate.translate.viewmodel.FindViewModel
 import com.example.dotranslate.utils.StudyTimeManager
 import kotlinx.coroutines.launch
 
@@ -24,9 +28,12 @@ class FindDetailsActivity : AppCompatActivity() {
     private val TAG = "FindDetailsActivity"
 
     private val viewModel: FindDetailsViewModel by viewModels()
+    private val viewModel2: FindViewModel by viewModels()
     private lateinit var binding: ActivityFindDetailBinding
     private lateinit var collectKey: String
     var isCollected = true
+    private lateinit var adapter: FindSuggestionAdapter
+    private var query: String? = null
 
     private lateinit var db: AppDatabase
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -58,10 +65,24 @@ class FindDetailsActivity : AppCompatActivity() {
                     dao.insertHistory(HistoryEntity(query = query1, result = result1))
                 }
             }
-        } else {
-
         }
         initCollectState()
+        adapter = FindSuggestionAdapter(emptyList())
+        viewModel2.requestSuggestions(query1 ?: "")
+        binding.rvFindRelate.adapter = adapter
+        binding.rvFindRelate.layoutManager = LinearLayoutManager(this)
+        viewModel2.suggestions.observe(this) {
+            adapter.updateData(it)
+        }
+        viewModel2.requestSuggestions(query1 ?: "")
+
+        lifecycleScope.launch {
+            val queryList = AppDatabase.getInstance(this@FindDetailsActivity).historyDao().getAllQueries()
+            query = queryList.joinToString("，")
+            binding.tvTransHistory.text = query
+        }
+
+
     }
 
     private fun initListener() {

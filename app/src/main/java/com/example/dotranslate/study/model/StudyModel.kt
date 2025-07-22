@@ -13,7 +13,7 @@ class StudyModel {
                 videoResId = R.raw.video1,
                 duration = "03:22",
                 likes = "6万点赞",
-                uploader = "UP主1",
+                uploader = "姚天博",
                 views = "34.4万观看",
                 uploadTime = "4小时前",
                 tag = "热门"
@@ -25,7 +25,7 @@ class StudyModel {
                 videoResId = R.raw.video2,
                 duration = "05:18",
                 likes = "8万点赞",
-                uploader = "UP主2",
+                uploader = "柳真阳",
                 views = "56.2万观看",
                 uploadTime = "2天前",
                 tag = "推荐"
@@ -37,11 +37,23 @@ class StudyModel {
                 videoResId = R.raw.video3,
                 duration = "07:05",
                 likes = "12万点赞",
-                uploader = "UP主3",
+                uploader = "风雨炫",
                 views = "89.1万观看",
                 uploadTime = "1周前",
                 tag = "最新"
-            )
+            ),
+            VideoItem(
+                id = "4",
+                title = "【英语语法】如何用英语表达时间",
+                coverResId = R.drawable.video_pic4,
+                videoResId = R.raw.video4,
+                duration = "05:18",
+                likes = "8万点赞",
+                uploader = "李斯鱼",
+                views = "56.2万观看",
+                uploadTime = "2天前",
+                tag = "推荐"
+            ),
         )
     }
 
